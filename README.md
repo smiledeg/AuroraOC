@@ -26,8 +26,8 @@
 | 文件 | 说明 |
 | --- | --- |
 | `AuroraOC.exe` | 主程序（Windows 10/11 x64） |
-| `自检-管理员运行.cmd` | 可选：以管理员身份跑一次写入自检并输出 `selftest-result.txt` |
-| `使用说明.md` | 离线版使用说明 |
+| `selftest-admin.cmd` | 可选：以管理员身份跑一次写入自检并输出 `selftest-result.txt` |
+| `USAGE.zh-CN.md` | 离线版使用说明 |
 
 ## 使用方法
 
