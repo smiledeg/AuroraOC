@@ -1,0 +1,441 @@
+<Window x:Class="AuroraOC.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        xmlns:controls="clr-namespace:AuroraOC.Controls"
+        Title="Aurora OC" Width="1240" Height="930" MinWidth="1120" MinHeight="890"
+        WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize"
+        Background="#080B10" Foreground="{StaticResource TextBrush}"
+        FontFamily="Microsoft YaHei UI" UseLayoutRounding="True" SnapsToDevicePixels="True"
+        TextOptions.TextFormattingMode="Display">
+
+    <shell:WindowChrome.WindowChrome>
+        <shell:WindowChrome CaptionHeight="0" ResizeBorderThickness="6" GlassFrameThickness="0" CornerRadius="0" UseAeroCaptionButtons="False"/>
+    </shell:WindowChrome.WindowChrome>
+
+    <Border x:Name="RootBorder" CornerRadius="14" Background="{StaticResource BgBrush}" BorderBrush="#1B2633" BorderThickness="1" ClipToBounds="True">
+        <Grid>
+            <!-- Ambient glow layers -->
+            <Canvas ClipToBounds="True" IsHitTestVisible="False">
+                <Ellipse Width="640" Height="640" Canvas.Left="-230" Canvas.Top="-360">
+                    <Ellipse.Fill>
+                        <RadialGradientBrush>
+                            <GradientStop Color="#2E22D3EE" Offset="0"/>
+                            <GradientStop Color="#0022D3EE" Offset="1"/>
+                        </RadialGradientBrush>
+                    </Ellipse.Fill>
+                </Ellipse>
+                <Ellipse Width="760" Height="760" Canvas.Right="-280" Canvas.Bottom="-420">
+                    <Ellipse.Fill>
+                        <RadialGradientBrush>
+                            <GradientStop Color="#2E8B5CF6" Offset="0"/>
+                            <GradientStop Color="#008B5CF6" Offset="1"/>
+                        </RadialGradientBrush>
+                    </Ellipse.Fill>
+                </Ellipse>
+            </Canvas>
+
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="62"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="*"/>
+                </Grid.RowDefinitions>
+
+                <!-- ============ Header ============ -->
+                <Grid Grid.Row="0" Background="Transparent" MouseLeftButtonDown="TitleBar_MouseLeftButtonDown">
+                    <Grid.ColumnDefinitions>
+                        <ColumnDefinition Width="Auto"/>
+                        <ColumnDefinition Width="*"/>
+                        <ColumnDefinition Width="Auto"/>
+                    </Grid.ColumnDefinitions>
+
+                    <StackPanel Grid.Column="0" Orientation="Horizontal" Margin="22,0,0,0" VerticalAlignment="Center">
+                        <Border Width="36" Height="36" CornerRadius="11" Background="{StaticResource PrimaryGrad}">
+                            <Border.Effect>
+                                <DropShadowEffect BlurRadius="20" ShadowDepth="0" Color="#3B82F6" Opacity="0.55"/>
+                            </Border.Effect>
+                            <Viewbox Width="19" Height="19">
+                                <Path Data="M13.2,1.5 L4.2,13.6 H10.6 L8.8,22.5 L19.8,9.8 H12.8 Z" Fill="White"/>
+                            </Viewbox>
+                        </Border>
+                        <StackPanel Margin="12,0,0,0" VerticalAlignment="Center">
+                            <TextBlock Text="AURORA OC" FontFamily="Bahnschrift" FontSize="17" FontWeight="Bold" Foreground="#F2F8FF"/>
+                            <TextBlock Text="GPU OVERCLOCK STUDIO" FontFamily="Bahnschrift" FontSize="9" Foreground="{StaticResource MutedBrush}" Margin="1,0,0,0"/>
+                        </StackPanel>
+                    </StackPanel>
+
+                    <StackPanel Grid.Column="2" Orientation="Horizontal" VerticalAlignment="Center" Margin="0,0,12,0">
+                        <Border CornerRadius="10" Background="#0F1822" BorderBrush="#1E2C3B" BorderThickness="1" Padding="11,6" Margin="0,0,10,0">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse Width="7" Height="7" Fill="{StaticResource GreenBrush}" VerticalAlignment="Center" Margin="0,0,8,0"/>
+                                <TextBlock x:Name="HeaderGpuName" Text="检测显卡中…" FontSize="12" Foreground="#DCE8F5" VerticalAlignment="Center"/>
+                                <Border Width="1" Height="11" Background="#2A3A4C" Margin="10,0" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="HeaderVram" Text="—" FontSize="12" Foreground="{StaticResource SubTextBrush}" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Border x:Name="AdminPill" CornerRadius="10" Background="#101923" BorderBrush="#22303F" BorderThickness="1" Padding="11,6" Margin="0,0,14,0">
+                            <StackPanel Orientation="Horizontal">
+                                <Ellipse x:Name="AdminDot" Width="7" Height="7" Fill="{StaticResource AmberBrush}" VerticalAlignment="Center" Margin="0,0,7,0"/>
+                                <TextBlock x:Name="AdminText" Text="只读模式" FontSize="12" Foreground="#F5D28B" VerticalAlignment="Center"/>
+                            </StackPanel>
+                        </Border>
+
+                        <Button Style="{StaticResource TitleBtn}" Click="MinimizeBtn_Click" ToolTip="最小化">
+                            <Path Data="M0,0 H11" Stroke="#8EA2B7" StrokeThickness="1.3" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                        </Button>
+                        <Button Style="{StaticResource TitleBtn}" Click="MaximizeBtn_Click" ToolTip="最大化 / 还原" Margin="2,0">
+                            <Path Data="M0.5,0.5 H10.5 V10.5 H0.5 Z" Stroke="#8EA2B7" StrokeThickness="1.3"/>
+                        </Button>
+                        <Button Style="{StaticResource TitleCloseBtn}" Click="CloseBtn_Click" ToolTip="关闭">
+                            <Path Data="M0,0 L10,10 M10,0 L0,10" Stroke="#8EA2B7" StrokeThickness="1.4" StrokeStartLineCap="Round" StrokeEndLineCap="Round"/>
+                        </Button>
+                    </StackPanel>
+                </Grid>
+
+                <!-- ============ Banners ============ -->
+                <StackPanel Grid.Row="1" Margin="22,2,22,0">
+                    <Border x:Name="AdminBanner" Visibility="Collapsed" CornerRadius="12" Background="#251C0B" BorderBrush="#5E4717" BorderThickness="1" Padding="14,8" Margin="0,0,0,4">
+                        <Grid>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <Ellipse Width="7" Height="7" Fill="{StaticResource AmberBrush}" VerticalAlignment="Center" Margin="0,0,9,0"/>
+                                <TextBlock Text="当前为只读模式：实时监控可用，但写入超频需要管理员权限。" FontSize="12.5" Foreground="#F5D28B" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <Button x:Name="ElevateBtn" Style="{StaticResource BannerBtn}" Content="以管理员身份重启" HorizontalAlignment="Right" Click="ElevateBtn_Click"/>
+                        </Grid>
+                    </Border>
+                    <Border x:Name="ErrorBanner" Visibility="Collapsed" CornerRadius="12" Background="#2A1214" BorderBrush="#63272B" BorderThickness="1" Padding="14,8" Margin="0,0,0,4">
+                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                            <Ellipse Width="7" Height="7" Fill="{StaticResource RedBrush}" VerticalAlignment="Center" Margin="0,0,9,0"/>
+                            <TextBlock x:Name="ErrorBannerText" Text="" FontSize="12.5" Foreground="#FFB4B4" VerticalAlignment="Center" TextWrapping="Wrap"/>
+                        </StackPanel>
+                    </Border>
+                </StackPanel>
+
+                <!-- ============ Body ============ -->
+                <Grid Grid.Row="2" Margin="22,8,22,16">
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="118"/>
+                        <RowDefinition Height="14"/>
+                        <RowDefinition Height="*"/>
+                        <RowDefinition Height="14"/>
+                        <RowDefinition Height="56"/>
+                    </Grid.RowDefinitions>
+
+                    <!-- ===== Stat cards ===== -->
+                    <Grid Grid.Row="0">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="14"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="14"/>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="14"/>
+                            <ColumnDefinition Width="*"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Core clock -->
+                        <Border Grid.Column="0" Style="{StaticResource Card}" Padding="18,13">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid Grid.Row="0">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Ellipse Width="6" Height="6" Fill="{StaticResource CyanBrush}" Margin="0,0,7,0"/>
+                                        <TextBlock Text="核心频率" FontSize="12.5" Foreground="{StaticResource SubTextBrush}"/>
+                                    </StackPanel>
+                                    <Border HorizontalAlignment="Right" CornerRadius="7" Background="#10232D" Padding="7,2">
+                                        <TextBlock x:Name="CoreBadgeText" Text="+0 MHz" FontSize="10.5" Foreground="#8DEBFA"/>
+                                    </Border>
+                                </Grid>
+                                <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock x:Name="CoreClockText" Text="--" FontFamily="Bahnschrift" FontSize="36" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                                    <TextBlock Text="MHz" FontSize="12" Foreground="{StaticResource SubTextBrush}" VerticalAlignment="Bottom" Margin="6,0,0,8"/>
+                                </StackPanel>
+                                <ProgressBar Grid.Row="2" x:Name="CoreBar" Style="{StaticResource ThinBar}" Foreground="{StaticResource CyanGrad}" Maximum="100" Value="0"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Memory clock -->
+                        <Border Grid.Column="2" Style="{StaticResource Card}" Padding="18,13">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid Grid.Row="0">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Ellipse Width="6" Height="6" Fill="{StaticResource VioletBrush}" Margin="0,0,7,0"/>
+                                        <TextBlock Text="显存频率" FontSize="12.5" Foreground="{StaticResource SubTextBrush}"/>
+                                    </StackPanel>
+                                    <Border HorizontalAlignment="Right" CornerRadius="7" Background="#1B1833" Padding="7,2">
+                                        <TextBlock x:Name="MemBadgeText" Text="+0 MHz" FontSize="10.5" Foreground="#C4B5FD"/>
+                                    </Border>
+                                </Grid>
+                                <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock x:Name="MemClockText" Text="--" FontFamily="Bahnschrift" FontSize="36" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                                    <TextBlock Text="MHz" FontSize="12" Foreground="{StaticResource SubTextBrush}" VerticalAlignment="Bottom" Margin="6,0,0,8"/>
+                                </StackPanel>
+                                <ProgressBar Grid.Row="2" x:Name="MemBar" Style="{StaticResource ThinBar}" Foreground="{StaticResource VioletGrad}" Maximum="100" Value="0"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Temperature -->
+                        <Border Grid.Column="4" Style="{StaticResource Card}" Padding="18,13">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid Grid.Row="0">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Ellipse Width="6" Height="6" Fill="{StaticResource GreenBrush}" Margin="0,0,7,0"/>
+                                        <TextBlock Text="GPU 温度" FontSize="12.5" Foreground="{StaticResource SubTextBrush}"/>
+                                    </StackPanel>
+                                    <Border x:Name="TempBadge" HorizontalAlignment="Right" CornerRadius="7" Background="#0F2A22" Padding="7,2">
+                                        <TextBlock x:Name="TempBadgeText" Text="安全" FontSize="10.5" Foreground="#6EE7B7"/>
+                                    </Border>
+                                </Grid>
+                                <Grid Grid.Row="1">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center" HorizontalAlignment="Left">
+                                        <TextBlock x:Name="TempText" Text="--" FontFamily="Bahnschrift" FontSize="36" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                                        <TextBlock Text="°C" FontSize="12" Foreground="{StaticResource SubTextBrush}" VerticalAlignment="Bottom" Margin="5,0,0,8"/>
+                                    </StackPanel>
+                                    <controls:RingGauge x:Name="TempRing" Width="54" Height="54" HorizontalAlignment="Right" VerticalAlignment="Center"/>
+                                </Grid>
+                                <ProgressBar Grid.Row="2" x:Name="TempBar" Style="{StaticResource ThinBar}" Foreground="{StaticResource GreenGrad}" Maximum="100" Value="0"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Power -->
+                        <Border Grid.Column="6" Style="{StaticResource Card}" Padding="18,13">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+                                <Grid Grid.Row="0">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <Ellipse Width="6" Height="6" Fill="{StaticResource AmberBrush}" Margin="0,0,7,0"/>
+                                        <TextBlock Text="整卡功耗" FontSize="12.5" Foreground="{StaticResource SubTextBrush}"/>
+                                    </StackPanel>
+                                    <Border HorizontalAlignment="Right" CornerRadius="7" Background="#2A2210" Padding="7,2">
+                                        <TextBlock x:Name="PowerBadgeText" Text="--%" FontSize="10.5" Foreground="#FCD34D"/>
+                                    </Border>
+                                </Grid>
+                                <StackPanel Grid.Row="1" Orientation="Horizontal" VerticalAlignment="Center">
+                                    <TextBlock x:Name="PowerText" Text="--" FontFamily="Bahnschrift" FontSize="36" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                                    <TextBlock Text="W" FontSize="12" Foreground="{StaticResource SubTextBrush}" VerticalAlignment="Bottom" Margin="5,0,0,8"/>
+                                    <TextBlock x:Name="PowerLimitText" Text="/ -- W" FontSize="12" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Bottom" Margin="7,0,0,8"/>
+                                </StackPanel>
+                                <ProgressBar Grid.Row="2" x:Name="PowerBar" Style="{StaticResource ThinBar}" Foreground="{StaticResource AmberGrad}" Maximum="100" Value="0"/>
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <!-- ===== Monitor + Tuning ===== -->
+                    <Grid Grid.Row="2">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*"/>
+                            <ColumnDefinition Width="14"/>
+                            <ColumnDefinition Width="412"/>
+                        </Grid.ColumnDefinitions>
+
+                        <!-- Monitor -->
+                        <Border Grid.Column="0" Style="{StaticResource Card}" Padding="20,16,20,14">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                </Grid.RowDefinitions>
+
+                                <Grid Grid.Row="0">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="实时监控" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                                        <TextBlock Text="LIVE TELEMETRY" FontFamily="Bahnschrift" FontSize="9.5" Foreground="{StaticResource MutedBrush}" Margin="10,0,0,1" VerticalAlignment="Bottom"/>
+                                    </StackPanel>
+                                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                                        <ToggleButton x:Name="TabCore" Style="{StaticResource ChipToggle}" Content="核心频率" IsChecked="True" Click="MetricTab_Click" Padding="12,5"/>
+                                        <ToggleButton x:Name="TabMem" Style="{StaticResource ChipToggle}" Content="显存频率" Click="MetricTab_Click" Padding="12,5" Margin="6,0,0,0"/>
+                                        <ToggleButton x:Name="TabTemp" Style="{StaticResource ChipToggle}" Content="GPU 温度" Click="MetricTab_Click" Padding="12,5" Margin="6,0,0,0"/>
+                                        <ToggleButton x:Name="TabPower" Style="{StaticResource ChipToggle}" Content="整卡功耗" Click="MetricTab_Click" Padding="12,5" Margin="6,0,0,0"/>
+                                    </StackPanel>
+                                </Grid>
+
+                                <Border Grid.Row="1" CornerRadius="12" Background="#0B131C" BorderBrush="#182533" BorderThickness="1" Padding="16,9" Margin="0,12,0,0">
+                                    <UniformGrid Columns="6">
+                                        <StackPanel>
+                                            <TextBlock Text="当前" FontSize="10.5" Foreground="{StaticResource MutedBrush}"/>
+                                            <TextBlock x:Name="StatCurrent" Text="--" FontFamily="Bahnschrift" FontSize="15" FontWeight="SemiBold" Foreground="#8DEBFA" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                        <StackPanel>
+                                            <TextBlock Text="窗口最低" FontSize="10.5" Foreground="{StaticResource MutedBrush}"/>
+                                            <TextBlock x:Name="StatMin" Text="--" FontFamily="Bahnschrift" FontSize="15" FontWeight="SemiBold" Foreground="#D7E4F2" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                        <StackPanel>
+                                            <TextBlock Text="窗口最高" FontSize="10.5" Foreground="{StaticResource MutedBrush}"/>
+                                            <TextBlock x:Name="StatMax" Text="--" FontFamily="Bahnschrift" FontSize="15" FontWeight="SemiBold" Foreground="#D7E4F2" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                        <StackPanel>
+                                            <TextBlock Text="窗口平均" FontSize="10.5" Foreground="{StaticResource MutedBrush}"/>
+                                            <TextBlock x:Name="StatAvg" Text="--" FontFamily="Bahnschrift" FontSize="15" FontWeight="SemiBold" Foreground="#D7E4F2" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                        <StackPanel>
+                                            <TextBlock Text="GPU 占用" FontSize="10.5" Foreground="{StaticResource MutedBrush}"/>
+                                            <TextBlock x:Name="StatUtil" Text="--" FontFamily="Bahnschrift" FontSize="15" FontWeight="SemiBold" Foreground="#D7E4F2" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                        <StackPanel>
+                                            <TextBlock Text="风扇转速" FontSize="10.5" Foreground="{StaticResource MutedBrush}"/>
+                                            <TextBlock x:Name="StatFan" Text="--" FontFamily="Bahnschrift" FontSize="15" FontWeight="SemiBold" Foreground="#D7E4F2" Margin="0,2,0,0"/>
+                                        </StackPanel>
+                                    </UniformGrid>
+                                </Border>
+
+                                <controls:MetricChart x:Name="Chart" Grid.Row="2" Margin="0,10,0,0"/>
+                            </Grid>
+                        </Border>
+
+                        <!-- Tuning -->
+                        <Border Grid.Column="2" Style="{StaticResource Card}" Padding="20,16">
+                            <Grid>
+                                <Grid.RowDefinitions>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="*"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                    <RowDefinition Height="Auto"/>
+                                </Grid.RowDefinitions>
+
+                                <!-- header -->
+                                <Grid Grid.Row="0">
+                                    <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                        <TextBlock Text="超频调校" FontSize="16" FontWeight="SemiBold" Foreground="{StaticResource TextBrush}"/>
+                                        <TextBlock Text="OFFSET TUNING" FontFamily="Bahnschrift" FontSize="9.5" Foreground="{StaticResource MutedBrush}" Margin="10,0,0,1" VerticalAlignment="Bottom"/>
+                                    </StackPanel>
+                                    <Border x:Name="StateBadge" HorizontalAlignment="Right" CornerRadius="8" Background="#101923" BorderBrush="#22303F" BorderThickness="1" Padding="9,4">
+                                        <TextBlock x:Name="StateBadgeText" Text="出厂设置" FontSize="11" Foreground="{StaticResource SubTextBrush}"/>
+                                    </Border>
+                                </Grid>
+
+                                <!-- sliders -->
+                                <StackPanel Grid.Row="1" VerticalAlignment="Center">
+                                    <!-- Core -->
+                                    <Grid>
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Ellipse Width="6" Height="6" Fill="{StaticResource CyanBrush}" Margin="0,0,7,0"/>
+                                            <TextBlock Text="核心频率偏移" FontSize="12.5" Foreground="#C7D7E8"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                            <TextBlock x:Name="CoreValueText" Text="+0" FontFamily="Bahnschrift" FontSize="18" FontWeight="SemiBold" Foreground="#8DEBFA"/>
+                                            <TextBlock Text="MHz" FontSize="11" Foreground="{StaticResource SubTextBrush}" VerticalAlignment="Bottom" Margin="4,0,0,3"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <Slider x:Name="CoreSlider" Style="{StaticResource OcSlider}" Foreground="{StaticResource CyanBrush}" Minimum="-300" Maximum="500" Value="0" SmallChange="5" LargeChange="20" Margin="0,5,0,1" ValueChanged="Slider_ValueChanged"/>
+                                    <TextBlock x:Name="CoreRangeText" FontSize="10.5" Foreground="{StaticResource MutedBrush}"/>
+
+                                    <!-- Memory -->
+                                    <Grid Margin="0,12,0,0">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Ellipse Width="6" Height="6" Fill="{StaticResource VioletBrush}" Margin="0,0,7,0"/>
+                                            <TextBlock Text="显存频率偏移" FontSize="12.5" Foreground="#C7D7E8"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                            <TextBlock x:Name="MemValueText" Text="+0" FontFamily="Bahnschrift" FontSize="18" FontWeight="SemiBold" Foreground="#C4B5FD"/>
+                                            <TextBlock Text="MHz" FontSize="11" Foreground="{StaticResource SubTextBrush}" VerticalAlignment="Bottom" Margin="4,0,0,3"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <Slider x:Name="MemSlider" Style="{StaticResource OcSlider}" Foreground="{StaticResource VioletBrush}" Minimum="-500" Maximum="2000" Value="0" SmallChange="10" LargeChange="50" Margin="0,5,0,1" ValueChanged="Slider_ValueChanged"/>
+                                    <TextBlock x:Name="MemRangeText" FontSize="10.5" Foreground="{StaticResource MutedBrush}"/>
+
+                                    <!-- Power limit -->
+                                    <Grid Margin="0,12,0,0">
+                                        <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                            <Ellipse Width="6" Height="6" Fill="{StaticResource AmberBrush}" Margin="0,0,7,0"/>
+                                            <TextBlock Text="功耗上限" FontSize="12.5" Foreground="#C7D7E8"/>
+                                        </StackPanel>
+                                        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Center">
+                                            <TextBlock x:Name="PowerValueText" Text="145" FontFamily="Bahnschrift" FontSize="18" FontWeight="SemiBold" Foreground="#FCD34D"/>
+                                            <TextBlock Text="W" FontSize="11" Foreground="{StaticResource SubTextBrush}" VerticalAlignment="Bottom" Margin="4,0,0,3"/>
+                                            <TextBlock x:Name="PowerPctText" Text="100%" FontSize="11" Foreground="{StaticResource SubTextBrush}" VerticalAlignment="Bottom" Margin="8,0,0,3"/>
+                                        </StackPanel>
+                                    </Grid>
+                                    <Slider x:Name="PowerSlider" Style="{StaticResource OcSlider}" Foreground="{StaticResource AmberBrush}" Minimum="123" Maximum="145" Value="145" SmallChange="1" LargeChange="5" Margin="0,5,0,1" ValueChanged="Slider_ValueChanged"/>
+                                    <TextBlock x:Name="PowerRangeText" FontSize="10.5" Foreground="{StaticResource MutedBrush}"/>
+                                </StackPanel>
+
+                                <!-- presets -->
+                                <StackPanel Grid.Row="2" Margin="0,2,0,0">
+                                    <TextBlock Text="快速预设" FontSize="11" Foreground="{StaticResource MutedBrush}" Margin="0,0,0,6"/>
+                                    <StackPanel Orientation="Horizontal">
+                                        <ToggleButton x:Name="PresetStock" Style="{StaticResource ChipToggle}" Content="出厂预设" IsChecked="True" Click="Preset_Click" Padding="16,6"/>
+                                        <ToggleButton x:Name="PresetBoost" Style="{StaticResource ChipToggle}" Content="超频 +250" Click="Preset_Click" Padding="16,6" Margin="8,0,0,0"/>
+                                    </StackPanel>
+                                </StackPanel>
+
+                                <!-- auto-start -->
+                                <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,9,0,0">
+                                    <ToggleButton x:Name="AutoStartToggle" Style="{StaticResource ChipToggle}" Content="开机自启动" Click="AutoStartToggle_Click" Padding="12,5"/>
+                                    <TextBlock x:Name="AutoStartHint" Text="登录后以管理员启动并套用关机前配置" FontSize="10.5" Foreground="{StaticResource MutedBrush}" Margin="10,0,0,0" VerticalAlignment="Center"/>
+                                </StackPanel>
+
+                                <!-- action buttons -->
+                                <Grid Grid.Row="4" Margin="0,10,0,0">
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="1.55*"/>
+                                        <ColumnDefinition Width="10"/>
+                                        <ColumnDefinition Width="*"/>
+                                    </Grid.ColumnDefinitions>
+                                    <Button Grid.Column="0" x:Name="ApplyBtn" Style="{StaticResource PrimaryBtn}" Content="应用超频" Click="ApplyBtn_Click"/>
+                                    <Button Grid.Column="2" x:Name="ResetBtn" Style="{StaticResource GhostBtn}" Content="恢复默认" Click="ResetBtn_Click"/>
+                                </Grid>
+
+                                <!-- status -->
+                                <Border Grid.Row="5" x:Name="StatusBox" CornerRadius="11" Background="#0C141E" BorderBrush="#1B2837" BorderThickness="1" Padding="12,8" Margin="0,9,0,0">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="Auto"/>
+                                            <ColumnDefinition Width="*"/>
+                                        </Grid.ColumnDefinitions>
+                                        <Ellipse x:Name="StatusDot" Width="7" Height="7" Fill="{StaticResource CyanBrush}" VerticalAlignment="Top" Margin="0,5,9,0"/>
+                                        <TextBlock Grid.Column="1" x:Name="StatusText" Text="就绪 · 当前为出厂频率设置" FontSize="12" Foreground="{StaticResource SubTextBrush}" TextWrapping="Wrap" LineHeight="18"/>
+                                    </Grid>
+                                </Border>
+                            </Grid>
+                        </Border>
+                    </Grid>
+
+                    <!-- ===== Summary bar ===== -->
+                    <Border Grid.Row="4" Style="{StaticResource Card}" Padding="18,0">
+                        <Grid>
+                            <StackPanel Orientation="Horizontal" VerticalAlignment="Center">
+                                <TextBlock Text="当前生效配置" FontSize="12.5" Foreground="{StaticResource SubTextBrush}" VerticalAlignment="Center"/>
+                                <Border Width="1" Height="16" Background="#243445" Margin="16,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="核心" FontSize="12" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="SummaryCore" Text="+0 MHz" FontFamily="Bahnschrift" FontSize="13.5" FontWeight="SemiBold" Foreground="#8DEBFA" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                                <Border Width="1" Height="16" Background="#243445" Margin="16,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="显存" FontSize="12" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="SummaryMem" Text="+0 MHz" FontFamily="Bahnschrift" FontSize="13.5" FontWeight="SemiBold" Foreground="#C4B5FD" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                                <Border Width="1" Height="16" Background="#243445" Margin="16,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="功耗墙" FontSize="12" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="SummaryPower" Text="145 W" FontFamily="Bahnschrift" FontSize="13.5" FontWeight="SemiBold" Foreground="#FCD34D" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                                <Border Width="1" Height="16" Background="#243445" Margin="16,0" VerticalAlignment="Center"/>
+                                <TextBlock Text="状态" FontSize="12" Foreground="{StaticResource MutedBrush}" VerticalAlignment="Center"/>
+                                <TextBlock x:Name="SummaryState" Text="出厂设置" FontSize="12.5" FontWeight="SemiBold" Foreground="#D7E4F2" Margin="7,0,0,0" VerticalAlignment="Center"/>
+                            </StackPanel>
+                            <TextBlock Text="过热保护 88 °C · 关闭窗口留在后台继续超频 · 托盘右键退出并恢复默认" HorizontalAlignment="Right" VerticalAlignment="Center" FontSize="11" Foreground="{StaticResource MutedBrush}"/>
+                        </Grid>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
