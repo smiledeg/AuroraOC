@@ -21,7 +21,7 @@
 
 ## 下载
 
-前往 [Releases](../../releases/latest) 下载 `AuroraOC.exe`（单文件、自带 .NET 运行时，约 66 MB，无需安装 Python / .NET / 驱动 SDK）。
+前往 [Releases](https://github.com/smiledeg/AuroraOC/releases/latest) 下载 `AuroraOC.exe`（单文件、自带 .NET 运行时，约 66 MB，无需安装 Python / .NET / 驱动 SDK）。
 
 | 文件 | 说明 |
 | --- | --- |
